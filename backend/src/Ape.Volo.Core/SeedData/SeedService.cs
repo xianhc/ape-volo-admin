@@ -75,232 +75,22 @@ namespace Ape.Volo.Core.SeedData
                     NullValueHandling = NullValueHandling.Ignore,
                     Converters = { new SeedDateTimeConverter() }
                 };
-                string seedDataFolder = "resources/db/{0}.json";
-                seedDataFolder = Path.Combine(contentRootPath, seedDataFolder);
+                var seedDirectory = Path.Combine(contentRootPath, "resources", "db");
 
-                #region 用户
-
-                if (!await dataContext.Db.Queryable<User>().AnyAsync())
-                {
-                    var attr = typeof(User).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<User>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<User>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 角色
-
-                if (!await dataContext.Db.Queryable<Role>().AnyAsync())
-                {
-                    var attr = typeof(Role).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<Role>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<Role>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 菜单
-
-                if (!await dataContext.Db.Queryable<Menu>().AnyAsync())
-                {
-                    var attr = typeof(Menu).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<Menu>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<Menu>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 部门
-
-                if (!await dataContext.Db.Queryable<Department>().AnyAsync())
-                {
-                    var attr = typeof(Department).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<Department>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<Department>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 岗位
-
-                if (!await dataContext.Db.Queryable<Position>().AnyAsync())
-                {
-                    var attr = typeof(Position).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<Position>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<Position>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 系统参数
-
-                if (!await dataContext.Db.Queryable<Setting>().AnyAsync())
-                {
-                    var attr = typeof(Setting).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<Setting>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<Setting>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 字典
-
-                if (!await dataContext.Db.Queryable<Dict>().AnyAsync())
-                {
-                    var attr = typeof(Dict).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<Dict>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<Dict>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 字典详情
-
-                if (!await dataContext.Db.Queryable<DictDetail>().AnyAsync())
-                {
-                    var attr = typeof(DictDetail).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<DictDetail>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<DictDetail>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 作业调度
-
-                if (!await dataContext.Db.Queryable<Job>().AnyAsync())
-                {
-                    var attr = typeof(Job).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<Job>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<Job>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 邮箱账户
-
-                if (!await dataContext.Db.Queryable<EmailAccount>().AnyAsync())
-                {
-                    var attr = typeof(EmailAccount).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<EmailAccount>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<EmailAccount>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 邮件模板
-
-                if (!await dataContext.Db.Queryable<EmailMessageTemplate>().AnyAsync())
-                {
-                    var attr = typeof(EmailMessageTemplate).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<EmailMessageTemplate>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<EmailMessageTemplate>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 用户与角色
-
-                if (!await dataContext.Db.Queryable<UserRole>().AnyAsync())
-                {
-                    var attr = typeof(UserRole).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<UserRole>().InsertRangeAsync(
-                            JsonConvert.DeserializeObject<List<UserRole>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 用户与岗位
-
-                if (!await dataContext.Db.Queryable<UserPosition>().AnyAsync())
-                {
-                    var attr = typeof(UserPosition).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<UserPosition>()
-                            .InsertRangeAsync(JsonConvert.DeserializeObject<List<UserPosition>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
-
-                #region 角色与菜单
-
-                if (!await dataContext.Db.Queryable<RoleMenu>().AnyAsync())
-                {
-                    var attr = typeof(RoleMenu).GetCustomAttribute<SugarTable>();
-                    if (attr != null)
-                    {
-                        await dataContext.GetEntityDb<RoleMenu>()
-                            .InsertRangeAsync(JsonConvert.DeserializeObject<List<RoleMenu>>(
-                                FileHelper.ReadFile(string.Format(seedDataFolder, attr.TableName), Encoding.UTF8),
-                                setting));
-                    }
-                }
-
-                #endregion
+                await SeedIfEmptyAsync<User>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<Role>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<Menu>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<Department>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<Position>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<Setting>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<Dict>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<DictDetail>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<Job>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<EmailAccount>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<EmailMessageTemplate>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<UserRole>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<UserPosition>(dataContext, seedDirectory, setting);
+                await SeedIfEmptyAsync<RoleMenu>(dataContext, seedDirectory, setting);
 
                 ConsoleHelper.WriteLine("Master database initialization successful！", ConsoleColor.Green);
                 ConsoleHelper.WriteLine();
@@ -365,6 +155,26 @@ namespace Ape.Volo.Core.SeedData
             ConsoleHelper.WriteLine("Log database initialization successful！", ConsoleColor.Green);
             ConsoleHelper.WriteLine();
             return Task.FromResult(Task.CompletedTask);
+        }
+
+        private static async Task SeedIfEmptyAsync<T>(DataContext dataContext, string seedDirectory,
+            JsonSerializerSettings settings) where T : class, new()
+        {
+            if (await dataContext.Db.Queryable<T>().AnyAsync())
+            {
+                return;
+            }
+
+            var table = typeof(T).GetCustomAttribute<SugarTable>();
+            if (table == null)
+            {
+                return;
+            }
+
+            var seedPath = Path.Combine(seedDirectory, table.TableName + ".json");
+            var json = FileHelper.ReadFile(seedPath, Encoding.UTF8);
+            var rows = JsonConvert.DeserializeObject<List<T>>(json, settings);
+            await dataContext.GetEntityDb<T>().InsertRangeAsync(rows);
         }
 
         private static void EnsureDatabase(ISqlSugarClient db, string role, string configurationPath)
