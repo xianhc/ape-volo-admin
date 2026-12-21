@@ -1,0 +1,4 @@
+interface:
+  display_name: "ape-volo-admin 代码审查"
+  short_description: "审查 ape-volo-admin 改动的业务回归、授权、数据范围、事务缓存、可读性与注释完整性。"
+  default_prompt: "使用 $code-review 审查当前改动并按严重性报告可复现问题与验证缺口。"

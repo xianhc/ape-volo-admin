@@ -1,0 +1,4 @@
+interface:
+  display_name: "ape-volo-admin 计划与交接"
+  short_description: "编写或接手设计规格、实施计划与执行记录，协调阶段依赖与交接。"
+  default_prompt: "使用 $implementation-plans 维护或接手当前任务的 Spec、Plan 与 Execution Log。"

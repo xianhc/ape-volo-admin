@@ -1,0 +1,4 @@
+interface:
+  display_name: "ape-volo-admin 验证与交付"
+  short_description: "选择并执行受影响项目的验证，复用有效证据并区分构建和行为覆盖。"
+  default_prompt: "使用 $test-verification 按改动范围执行最小有效验证并报告结果。"

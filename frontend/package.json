@@ -14,7 +14,8 @@
     "Edge >= 88"
   ],
   "scripts": {
-    "dev": "node --import tsx openWebsite.ts && node ./node_modules/vite/bin/vite.js --host --mode development",
+    "dev": "node --import tsx openWebsite.ts && vite --mode development",
+    "dev:host": "node --import tsx openWebsite.ts && vite --host --mode development",
     "build": "vue-tsc --noEmit && vite build --mode production",
     "type-check": "vue-tsc --noEmit",
     "lint": "eslint .",
@@ -66,7 +67,7 @@
     "terser": "^5.51.2",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vite": "^6.4.5",
+    "vite": "^6.4.6",
     "vite-plugin-banner": "^0.8.1",
     "vite-plugin-vue-devtools": "^7.7.10",
     "vue-eslint-parser": "^10.4.1",

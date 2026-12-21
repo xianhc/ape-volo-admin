@@ -1,0 +1,4 @@
+interface:
+  display_name: "ape-volo-admin 提交说明"
+  short_description: "根据用户指定的差异起草仓库风格的中文 Git 提交说明并核实提交范围。"
+  default_prompt: "使用 $commit-msg 根据当前暂存或指定差异起草中文提交说明。"

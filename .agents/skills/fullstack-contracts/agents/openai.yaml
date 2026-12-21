@@ -1,0 +1,4 @@
+interface:
+  display_name: "ape-volo-admin 前后端契约"
+  short_description: "核对动态路由、请求参数、响应格式、字段类型精度、权限码与前后端契约变更影响。"
+  default_prompt: "使用 $fullstack-contracts 核对当前任务的前后端接口契约与影响范围。"
