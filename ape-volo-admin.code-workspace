@@ -1,0 +1,35 @@
+{
+  "folders": [
+    {
+      "name": "后端",
+      "path": "./server",
+    },
+    {
+      "name": "前端",
+      "path": "./web",
+    },
+    {
+      "name": "工程",
+      "path": ".",
+    },
+  ],
+  "settings": {
+    "dotnet.defaultSolution": "后端/Ape.Volo.Admin.slnx",
+    "json.schemas": [
+      {
+        "fileMatch": ["**/appsettings.json", "**/appsettings.*.json"],
+        "url": "https://json.schemastore.org/appsettings",
+        "schema": { "type": "object" },
+      },
+    ],
+    "files.exclude": {
+      "web": true,
+      "server": true,
+    },
+    "search.exclude": {
+      "**/bin/**": true,
+      "**/obj/**": true,
+      "**/dist/**": true,
+    },
+  },
+}

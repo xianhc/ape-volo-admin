@@ -23,16 +23,16 @@ description: 选择并执行受影响项目的验证，复用有效证据并区�
 
 ## 后端检查入口
 
-在 `backend/` 执行：
+在 `server/` 执行：
 
 ```powershell
 dotnet build Ape.Volo.Admin.slnx
 dotnet test Ape.Volo.Admin.slnx
 ```
 
-现有 4 个测试项目位于 `backend/tests/`：
+现有 4 个测试项目位于 `server/tests/`：
 
-- `Ape.Volo.Web.Tests`：动态路由、控制器与 JSON 契约回归
+- `Ape.Volo.Api.Tests`：动态路由、控制器与 JSON 契约回归
 - `Ape.Volo.Application.Tests`：服务接口与业务规则回归
 - `Ape.Volo.Core.Tests`：事务、缓存、数据范围与对象映射回归
 - `Ape.Volo.Common.Tests`：序列化与通用工具回归
@@ -43,7 +43,7 @@ dotnet test Ape.Volo.Admin.slnx
 
 ## 前端检查入口
 
-在 `frontend/` 执行（命令以 `frontend/package.json` 为准）：
+在 `web/` 执行（命令以 `web/package.json` 为准）：
 
 ```powershell
 pnpm type-check
@@ -53,7 +53,7 @@ pnpm test
 ```
 
 - `pnpm build` 已包含 `vue-tsc --noEmit`，同一状态下执行完 `build` 后无需再重复执行 `type-check`。
-- `pnpm test` 运行 `frontend/tests/*.test.ts`（覆盖树转换、链接与写入安全、会话变化、公钥加载等基础回归）。
+- `pnpm test` 运行 `web/tests/*.test.ts`（覆盖树转换、链接与写入安全、会话变化、公钥加载等基础回归）。
 - 页面布局与交互改动须在前端检查基础上通过浏览器验证受影响页面、操作流程（正常/加载/空/失败/提交）和权限显示。
 - 会话链路改动须验证登录、刷新、退出与多标签页账号切换。
 

@@ -24,5 +24,5 @@ description: 审查 ape-volo-admin 改动的业务回归、授权、数据范围
 ## 可读性与注释自查
 
 - 按根规范第 5 节逐项核对本次 diff：命名清晰无含糊缩写、语句不堆叠多个操作或隐藏副作用、无嵌套三元表达式、条件不过度嵌套。
-- 按 `backend-development` / `frontend-development` 核对本次新增和修改的 XML 注释与 JSDoc 是否准确、简短，无占位文案或空标签；确认 `Entity`、`Application.Contracts` 的字段中文注释完整。
+- 按 `server-development` / `web-development` 核对本次新增和修改的 XML 注释与 JSDoc 是否准确、简短，无占位文案或空标签；确认 `Entity`、`Application.Contracts` 的字段中文注释完整。
 - 交付前发现本次引入的问题先修正再交付；未获授权的无关历史问题仅指出，不顺带重构。

@@ -5,7 +5,7 @@ description: 编写或接手设计规格、实施计划与执行记录，协调�
 
 # ape-volo-admin 计划与交接
 
-中大型或跨前后端功能的设计、计划与执行记录集中存放在仓库级 `docs/superpowers/`，不将同一功能拆散到 `backend/` 或 `frontend/`。
+中大型或跨前后端功能的设计、计划与执行记录集中存放在仓库级 `docs/superpowers/`，不将同一功能拆散到 `server/` 或 `web/`。
 
 | 文档 | 路径 | 内容 |
 | --- | --- | --- |

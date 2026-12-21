@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/logo.png" width="88" alt="Ape-Volo-Admin Logo" />
+  <img src="web/public/logo.png" width="88" alt="Ape-Volo-Admin Logo" />
 </p>
 
 <h1 align="center">Ape-Volo-Admin</h1>
@@ -20,14 +20,13 @@
   <a href="https://www.apevolo.com">官网与在线文档</a> ·
   <a href="https://vip.apevolo.com">在线体验</a> ·
   <a href="#快速开始">快速开始</a> ·
-  <a href="docs/README.md">开发文档</a> ·
   <a href="https://gitee.com/xianhc/ape-volo-admin">Gitee</a>
 </p>
 
 ## 项目文档
 
 - **系统官网 / 在线文档**：[https://www.apevolo.com](https://www.apevolo.com)
-- **仓库开发文档**：[开发指南](docs/README.md) · [岗位模块示例](docs/examples/README.md)
+- **开发规范与 Agent 技能**：[AGENTS.md](AGENTS.md) · [web/AGENTS.md](web/AGENTS.md)
 - **软件著作权**：[查看证书](https://www.apevolo.com/copyright.pdf)
 
 ## 在线演示
@@ -80,7 +79,7 @@ Ape-Volo-Admin 是面向管理后台与企业内部业务系统的开源项目�
 | 状态与请求 | Pinia、Vue Router、Axios                                    |
 | 图表       | ECharts                                                     |
 
-后端依赖版本集中维护在 [Directory.Packages.props](backend/Directory.Packages.props)，前端依赖与脚本维护在 [package.json](frontend/package.json)。
+后端依赖版本集中维护在 [Directory.Packages.props](server/Directory.Packages.props)，前端依赖与脚本维护在 [package.json](web/package.json)。
 
 ## 快速开始
 
@@ -92,15 +91,15 @@ Ape-Volo-Admin 是面向管理后台与企业内部业务系统的开源项目�
 | Node.js  | `^24.0.0` 或 `^26.0.0`       |
 | pnpm     | 12，项目指定 `12.15.0`       |
 
-默认使用 SQLite 和进程内缓存，首次启动自动初始化数据库。切换数据库等配置见[后端开发](docs/backend.md#初始化与配置)。
+默认使用 SQLite 和进程内缓存，首次启动自动初始化数据库。切换数据库等配置见 `server/src/Ape.Volo.Api/appsettings.Development.json`。
 
 ### 2. 启动后端
 
 在仓库根目录执行：
 
 ```bash
-dotnet restore backend/Ape.Volo.Admin.slnx
-dotnet run --project backend/src/Ape.Volo.Web/Ape.Volo.Web.csproj
+dotnet restore server/Ape.Volo.Admin.slnx
+dotnet run --project server/src/Ape.Volo.Api/Ape.Volo.Api.csproj
 ```
 
 ### 3. 启动前端
@@ -108,7 +107,7 @@ dotnet run --project backend/src/Ape.Volo.Web/Ape.Volo.Web.csproj
 另开终端，在仓库根目录执行：
 
 ```bash
-cd frontend
+cd web
 pnpm install
 pnpm dev
 ```
@@ -121,19 +120,19 @@ pnpm dev
 | 后端服务   | [http://localhost:9002](http://localhost:9002)                                               |
 | Swagger UI | [http://localhost:9002/swagger/api/index.html](http://localhost:9002/swagger/api/index.html) |
 
-本地种子数据的初始账号为 `apevolo`，密码为 `123456`。前端端口与后端代理配置见 [frontend/.env.development](frontend/.env.development)，后端监听地址见 [launchSettings.json](backend/src/Ape.Volo.Web/Properties/launchSettings.json)；修改后端端口时需同步调整前端代理并重启前端服务。
+本地种子数据的初始账号为 `apevolo`，密码为 `123456`。前端端口与后端代理配置见 [web/.env.development](web/.env.development)，后端监听地址见 [launchSettings.json](server/src/Ape.Volo.Api/Properties/launchSettings.json)；修改后端端口时需同步调整前端代理并重启前端服务。
 
 ### VS Code 工作区
 
-打开根目录的 [ape-volo-admin-basic.code-workspace](ape-volo-admin-basic.code-workspace)，即可按 **前端 / 后端 / 工程** 分组浏览项目。
+打开根目录的 [ape-volo-admin.code-workspace](ape-volo-admin.code-workspace)，即可按 **前端 / 后端 / 工程** 分组浏览项目。
 
 ## 目录结构
 
 ```text
 ape-volo-admin/
-├── backend/
+├── server/
 │   ├── src/
-│   │   ├── Ape.Volo.Web/                    HTTP 宿主与基础设施
+│   │   ├── Ape.Volo.Api/                    HTTP 宿主与基础设施
 │   │   │   ├── Controllers/                 登录、刷新、文件上传等显式接口
 │   │   │   ├── DynamicApi/                  契约扫描、动态路由与参数绑定
 │   │   │   ├── Extensions/                  服务注册、认证与中间件配置
@@ -147,14 +146,14 @@ ape-volo-admin/
 │   │   ├── Ape.Volo.Common/                 特性、转换器与工具
 │   │   └── Ape.Volo.Shared/                 枚举、异常与通用模型
 │   ├── tests/
-│   │   ├── Ape.Volo.Web.Tests/              控制器路由与 JSON 契约基础测试
+│   │   ├── Ape.Volo.Api.Tests/              控制器路由与 JSON 契约基础测试
 │   │   ├── Ape.Volo.Application.Tests/      服务接口基础测试
 │   │   ├── Ape.Volo.Core.Tests/             对象映射基础测试
 │   │   └── Ape.Volo.Common.Tests/           序列化基础测试
 │   ├── Ape.Volo.Admin.slnx                  后端解决方案
 │   ├── Directory.Build.props               目标框架与构建设置
 │   └── Directory.Packages.props            NuGet 版本管理
-├── frontend/
+├── web/
 │   ├── src/
 │   │   ├── api/                            接口封装与传输类型
 │   │   ├── views/                          业务页面与页面私有组件
@@ -179,28 +178,13 @@ ape-volo-admin/
 │   ├── .env.development                    开发端口与代理配置
 │   ├── package.json                        依赖与开发脚本
 │   └── vite.config.ts                      开发服务与构建配置
-├── docs/
-│   ├── backend.md                          后端开发
-│   ├── frontend.md                         前端开发
-│   ├── contract.md                         接口契约
-│   ├── decisions.md                        架构约定
-│   └── examples/                           岗位模块示例
-├── AGENTS.md                               Agent 工作约定
-├── ape-volo-admin-basic.code-workspace      VS Code 工作区
+├── .agents/skills/                         Agent 专项开发技能
+├── AGENTS.md                               开发与 Agent 执行规范
+├── CLAUDE.md                               Claude 规范入口
+├── ape-volo-admin.code-workspace           VS Code 工作区
 ├── README.md                               项目说明
 └── LICENSE                                 许可证
 ```
-
-## 开发文档
-
-| 文档                                | 内容                                   |
-| ----------------------------------- | -------------------------------------- |
-| [开发入口](docs/README.md)          | 工作区配置、文档索引与任务查阅顺序     |
-| [后端开发](docs/backend.md)         | 分层职责、数据访问、事务、缓存与配置   |
-| [前端开发](docs/frontend.md)        | 请求、会话、组件与状态管理             |
-| [接口契约](docs/contract.md)        | 动态路由、请求参数、响应格式与字段类型 |
-| [架构约定](docs/decisions.md)       | 接口代理、事务、数据范围等实现约定     |
-| [岗位示例](docs/examples/README.md) | 已有业务模块的前后端调用关系           |
 
 ## 项目系列
 
@@ -229,7 +213,7 @@ ape-volo-admin/
 - Fork 仓库后在自己的分支修改，一个 PR 聚焦一个问题或功能。
 - 提交信息简明说明改动；PR 描述包含改动目的、影响范围和验证结果，关联已有 Issue。
 - 遵循现有目录结构与代码风格；修改接口、配置或目录职责时，同步更新文档。
-- 按改动执行[后端检查](docs/backend.md#检查)或[前端检查](docs/frontend.md#检查)。界面改动补充截图与操作验证；未验证的范围请明确说明。
+- 按改动执行后端检查（`dotnet build` / `dotnet test`）或前端检查（`pnpm lint` / `pnpm build` / `pnpm test`）。界面改动补充截图与操作验证；未验证的范围请明确说明。
 
 ## 交流与反馈
 

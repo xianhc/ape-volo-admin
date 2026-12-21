@@ -1,0 +1,4 @@
+interface:
+  display_name: "ape-volo-admin 前端开发"
+  short_description: "开发或修改 web/ 的 Vue 页面、表单、列表、状态、会话与请求交互。"
+  default_prompt: "使用 $web-development 按当前仓库约定完成以下任务，并报告验证结果。"

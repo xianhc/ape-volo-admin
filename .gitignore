@@ -1,5 +1,5 @@
 # 根目录通用忽略
-# 注意：backend/ 与 frontend/ 各自还有独立的 .gitignore，覆盖各自生态
+# 注意：server/ 与 web/ 各自还有独立的 .gitignore，覆盖各自生态
 
 # IDE / 编辑器
 .vs/
@@ -35,11 +35,11 @@ appsettings.Local.json
 appsettings.*.local.json
 
 # 用户上传文件，仅保留初始化使用的示例头像
-/backend/src/Ape.Volo.Web/wwwroot/uploads/**
-!/backend/src/Ape.Volo.Web/wwwroot/uploads/**/
-!/backend/src/Ape.Volo.Web/wwwroot/uploads/file/avatar/20231010143458_1711631391147429888.png
+/server/src/Ape.Volo.Api/wwwroot/uploads/**
+!/server/src/Ape.Volo.Api/wwwroot/uploads/**/
+!/server/src/Ape.Volo.Api/wwwroot/uploads/file/avatar/20231010143458_1711631391147429888.png
 
 
-# .NET 构建产物（backend/ 内也有一份，这里兜底）
+# .NET 构建产物（server/ 内也有一份，这里兜底）
 [Bb]in/
 [Oo]bj/

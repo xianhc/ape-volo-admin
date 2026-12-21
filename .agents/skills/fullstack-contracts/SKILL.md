@@ -5,7 +5,7 @@ description: 核对动态路由、请求参数、响应格式、字段类型精�
 
 # ape-volo-admin 前后端契约
 
-开始联调或契约修改前，先明确授权范围（仅后端、仅前端或前后端联动）。只授权一侧时不擅自修改另一侧，但必须指出对另一侧的契约影响与配合点。详细规则同步核对 [docs/contract.md](../../../docs/contract.md)。
+开始联调或契约修改前，先明确授权范围（仅后端、仅前端或前后端联动）。只授权一侧时不擅自修改另一侧，但必须指出对另一侧的契约影响与配合点。
 
 ## 动态路由与动词约定
 
@@ -18,7 +18,7 @@ description: 核对动态路由、请求参数、响应格式、字段类型精�
   - `Patch` → `PATCH`
   - 其他前缀（含 `Find`、`Query`、`Download`）→ `POST`
 - 重命名契约接口或公开方法会直接改变公开 HTTP 路由，禁止当作内部重构处理。内部方法使用 `[RemoteService(false)]` 关闭暴露；登录、刷新与 multipart 上传保留显式控制器。
-- 源码入口：`backend/src/Ape.Volo.Web/DynamicApi/DynamicApiRegistry.cs`、`DynamicApiApplicationModelProvider.cs`。
+- 源码入口：`server/src/Ape.Volo.Api/DynamicApi/DynamicApiRegistry.cs`、`DynamicApiApplicationModelProvider.cs`。
 
 ## 请求与字段类型精度
 

@@ -1,4 +1,0 @@
-interface:
-  display_name: "ape-volo-admin 后端开发"
-  short_description: "实现或修改 backend/ 业务服务、契约与 DTO、授权与数据范围、SqlSugar 查询、事务或缓存。"
-  default_prompt: "使用 $backend-development 按当前仓库约定完成以下任务，并报告验证结果。"

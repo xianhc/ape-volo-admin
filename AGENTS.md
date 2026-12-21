@@ -8,29 +8,26 @@
 
 | 目录                           | 说明                                                   |
 | ------------------------------ | ------------------------------------------------------ |
-| `backend/`                     | .NET 10、ASP.NET Core、Autofac、SqlSugar、DynamicApi 后端 |
-| `frontend/`                    | Vue 3.5、TypeScript 5.9、Vite 6、Element Plus、Pinia 前端 |
-| `docs/`                        | 仓库开发文档（分层、契约、前端、架构约定与岗位示例）   |
+| `server/`                     | .NET 10、ASP.NET Core、Autofac、SqlSugar、DynamicApi 后端 |
+| `web/`                    | Vue 3.5、TypeScript 5.9、Vite 6、Element Plus、Pinia 前端 |
 | `docs/superpowers/specs/`      | 设计与技术规格（按需创建）                             |
 | `docs/superpowers/plans/`      | 实施计划（按需创建）                                   |
 | `docs/superpowers/executions/` | 执行状态与交接记录（按需创建）                         |
 
-- 只修改用户指定的范围。「后端 / API」默认指 `backend/`，「前端 / Web」默认指 `frontend/`。前后端联动需有明确授权。
+- 只修改用户指定的范围。「后端 / API」默认指 `server/`，「前端 / Web」默认指 `web/`。前后端联动需有明确授权。
 - 未指定项目且无法可靠判断时，先明确范围，再读取或修改代码。多项目任务先说明范围，交付时按项目列出文件。
 - 用户指定根目录文件时，仅修改指定文件。
-- 修改前确认根级及目标目录适用的 `AGENTS.md`（涉及前端时同时读取 `frontend/AGENTS.md`）。更具体规则仅约束对应目录，不得假定运行环境已自动加载子目录规则。
-- 技术栈、版本、启动方式和可用命令以项目配置、当前实现及相邻代码为依据。文档冲突需说明，不顺带修改无关文件；修改接口、配置或目录职责时，同步更新 `docs/` 对应文档。
+- 修改前确认根级及目标目录适用的 `AGENTS.md`（涉及前端时同时读取 `web/AGENTS.md`）。更具体规则仅约束对应目录，不得假定运行环境已自动加载子目录规则。
+- 技术栈、版本、启动方式和可用命令以项目配置、当前实现及相邻代码为依据。文档冲突需说明，不顺带修改无关文件。
 - 前后端统一在根目录维护 `README.md` 和 `LICENSE`，不在子项目重复创建。
 
-后端以 `backend/Directory.Build.props`、`backend/Directory.Packages.props` 和 `backend/Ape.Volo.Admin.slnx` 为准。`backend/src/` 下共 7 个生产项目：`Ape.Volo.Web`（HTTP、认证、上传、调度与日志宿主）、`Ape.Volo.Application`（业务服务与 Mapster 映射）、`Ape.Volo.Application.Contracts`（对外服务契约与 DTO）、`Ape.Volo.Core`（仓储、事务、缓存、切面与种子初始化）、`Ape.Volo.Entity`（实体、审计与数据范围标记）、`Ape.Volo.Common`（特性、转换器与工具）、`Ape.Volo.Shared`（跨层常量、枚举与基础模型）。对外接口与 DTO 放在 `Application.Contracts`，契约不引用实体；`Application` 不依赖 HTTP 类型。
+后端以 `server/Directory.Build.props`、`server/Directory.Packages.props` 和 `server/Ape.Volo.Admin.slnx` 为准。`server/src/` 下共 7 个生产项目：`Ape.Volo.Api`（HTTP、认证、上传、调度与日志宿主）、`Ape.Volo.Application`（业务服务与 Mapster 映射）、`Ape.Volo.Application.Contracts`（对外服务契约与 DTO）、`Ape.Volo.Core`（仓储、事务、缓存、切面与种子初始化）、`Ape.Volo.Entity`（实体、审计与数据范围标记）、`Ape.Volo.Common`（特性、转换器与工具）、`Ape.Volo.Shared`（跨层常量、枚举与基础模型）。对外接口与 DTO 放在 `Application.Contracts`，契约不引用实体；`Application` 不依赖 HTTP 类型。
 
 对外能力以继承 `IApplicationService`（`IRemoteService`）的契约接口驱动动态端点生成，路由格式为 `{前缀}/{模块}/{动作}`（默认前缀 `api`）；登录、刷新与 multipart 上传保留显式控制器。权限特性 `HasPerm`、`HasRole` 写在实现方法上，通过 Autofac 接口代理按「授权 → 事务 → 缓存」顺序执行；动态端点默认要求登录，未声明具体权限不代表可匿名访问。
 
 数据访问使用 SqlSugar，`long` 主键由单例 `IIdGenerator.NewId()` 生成。普通查询与写入保留软删除和数据范围过滤，空范围不授予访问权；跨数据范围的内部读取使用 `ISugarQueryProvider.QueryWithoutDataScopeAsync`（仍保留软删除过滤）。显式事务在调用方同步开启；缓存失效与会话撤销等提交后动作通过工作单元 `AfterCommitAsync` 登记。方法传递 `CancellationToken`，提交后的必要清理不随客户端断开取消。
 
-前端先核对 `frontend/AGENTS.md` 和 `frontend/package.json`。在 `frontend/` 执行 `pnpm install`，统一维护 `frontend/pnpm-lock.yaml`。Vue 统一使用 Composition API 与 `<script setup lang="ts">`，Element Plus 在插件入口全量注册（函数式 API 显式导入），样式采用 UnoCSS 与 `src/style/` 设计变量。业务请求经 `src/api/` → `src/utils/request.ts` → `src/services/http/client.ts`，认证使用独立 `src/api/authClient.ts`。
-
-现有开发文档总入口为 [docs/README.md](docs/README.md)（含 [backend.md](docs/backend.md)、[contract.md](docs/contract.md)、[frontend.md](docs/frontend.md)、[decisions.md](docs/decisions.md) 和 [岗位示例](docs/examples/README.md)），实现时与对应项目技能配合查阅，并以代码和配置核对事实。
+前端先核对 `web/AGENTS.md` 和 `web/package.json`。在 `web/` 执行 `pnpm install`，统一维护 `web/pnpm-lock.yaml`。Vue 统一使用 Composition API 与 `<script setup lang="ts">`，Element Plus 在插件入口全量注册（函数式 API 显式导入），样式采用 UnoCSS 与 `src/style/` 设计变量。业务请求经 `src/api/` → `src/utils/request.ts` → `src/services/http/client.ts`，认证使用独立 `src/api/authClient.ts`。
 
 ## 2. 按任务读取项目技能
 
@@ -38,8 +35,8 @@
 
 | 任务 | 项目技能 |
 | --- | --- |
-| 实现或修改后端业务服务、契约与 DTO、授权与数据范围、SqlSugar 查询、事务或缓存 | [backend-development](.agents/skills/backend-development/SKILL.md) |
-| 开发或修改前端 Vue 页面、表单、列表、状态、会话与请求交互 | [frontend-development](.agents/skills/frontend-development/SKILL.md) |
+| 实现或修改后端业务服务、契约与 DTO、授权与数据范围、SqlSugar 查询、事务或缓存 | [server-development](.agents/skills/server-development/SKILL.md) |
+| 开发或修改前端 Vue 页面、表单、列表、状态、会话与请求交互 | [web-development](.agents/skills/web-development/SKILL.md) |
 | 核对动态路由、请求参数、响应格式、字段类型精度、权限码与前后端契约变更影响 | [fullstack-contracts](.agents/skills/fullstack-contracts/SKILL.md) |
 | 审查 ape-volo-admin 改动的业务回归、授权、数据范围、事务缓存、可读性与注释完整性 | [code-review](.agents/skills/code-review/SKILL.md) |
 | 选择并执行受影响项目的验证，复用有效证据并区分构建和行为覆盖 | [test-verification](.agents/skills/test-verification/SKILL.md) |
@@ -47,8 +44,8 @@
 | 根据用户指定的差异起草仓库风格的中文 Git 提交说明并核实提交范围 | [commit-msg](.agents/skills/commit-msg/SKILL.md) |
 
 - 编写 C#、TypeScript、JavaScript 或 Vue 脚本时分别遵守后端或前端技能中的声明注释格式。
-- 涉及接口变更时联查 `fullstack-contracts` 与 `docs/contract.md`；涉及权限变更时联查数据范围、缓存失效与前端页面权限指令；涉及会话变更时联查登录、刷新、退出与跨标签页切换。
-- 维护规范时统一修改 `AGENTS.md`、`frontend/AGENTS.md` 和 `.agents/skills/` 中的对应正文。`CLAUDE.md` 引用根规范，`.claude/skills/` 为普通文件入口。增删、改名或修改技能说明时同步两端入口和 `agents/openai.yaml`，核对引用。
+- 涉及接口变更时联查 `fullstack-contracts`；涉及权限变更时联查数据范围、缓存失效与前端页面权限指令；涉及会话变更时联查登录、刷新、退出与跨标签页切换。
+- 维护规范时统一修改 `AGENTS.md`、`web/AGENTS.md` 和 `.agents/skills/` 中的对应正文。`CLAUDE.md` 引用根规范，`.claude/skills/` 为普通文件入口。增删、改名或修改技能说明时同步两端入口和 `agents/openai.yaml`，核对引用。
 
 ### 计划与接手
 
@@ -90,7 +87,7 @@
 ### 数据库初始化与变更策略
 
 - 表结构由 SqlSugar CodeFirst 管理，`System:IsInitDb` 控制启动时的日志库与主库初始化；全局禁止自动删列，从实体移除字段不代表数据库旧列已删除。
-- 种子数据位于 `backend/src/Ape.Volo.Web/resources/db/`，初始化入口为 `SeedService`；种子不覆盖已有记录，新增或调整实体、字段与种子后须保证空库可完整初始化。
+- 种子数据位于 `server/src/Ape.Volo.Api/resources/db/`，初始化入口为 `SeedService`；种子不覆盖已有记录，新增或调整实体、字段与种子后须保证空库可完整初始化。
 - 涉及数据库结构或内置设置名称调整时，同步核对多数据库支持（SQLite、MySQL、SQL Server、PostgreSQL、Oracle），其中 PostgreSQL 使用小写命名和大文本 `CodeFirst_BigString`。
 - 上述约定不构成 Agent 删除数据库、清空数据或对真实数据库执行变更的授权。实际删库重建或环境迁移由用户执行，或由用户另行明确授权 Agent 执行。
 
@@ -121,8 +118,8 @@
 - 新增声明随代码写中文注释，修改声明或行为时同步对应注释。只改本次涉及的部分，不批量修改无关历史注释。
 - 声明注释正文只写一行中文短语，末尾不加中英文句号。方法写“动作 + 对象”，如“获取岗位详情”；类型、属性、字段、常量、枚举及成员写业务含义，如“岗位名称”“是否启用”。
 - 省去“该方法用于”“负责处理”等开场白，不补执行步骤、空值分支或调用示例。
-- 后端 `Entity`、`Application.Contracts`（服务接口、DTO、查询与返回模型）和显式控制器必须保留准确中文 XML 注释（校验提示与 Swagger 直接读取实体与 DTO 的 XML 注释）；服务实现成员可使用 `/// <inheritdoc />`，非接口成员与私有方法用简短中文 `summary` 说明用途。格式见 `backend-development`。
-- 前端 TS、JS 和 Vue 脚本新增或修改的导出声明使用多行 JSDoc，简明说明用途与必要参数。格式见 `frontend-development`。
+- 后端 `Entity`、`Application.Contracts`（服务接口、DTO、查询与返回模型）和显式控制器必须保留准确中文 XML 注释（校验提示与 Swagger 直接读取实体与 DTO 的 XML 注释）；服务实现成员可使用 `/// <inheritdoc />`，非接口成员与私有方法用简短中文 `summary` 说明用途。格式见 `server-development`。
+- 前端 TS、JS 和 Vue 脚本新增或修改的导出声明使用多行 JSDoc，简明说明用途与必要参数。格式见 `web-development`。
 - 简单匿名回调、普通局部变量和普通数据键无需逐项注释。Vue 模板和样式按需说明。只有不易看出的业务原因才在实现旁简短解释，如事务同步开启、缓存失效顺序或并发保护。
 - 交付前检查注释是否准确、简短，禁止占位文案或空标签。不得为缩短注释改变业务逻辑、接口或数据。
 
