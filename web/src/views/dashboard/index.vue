@@ -213,7 +213,7 @@
   // 更新记录
   const changeLogList = ref([
     {
-      version: 'V3.6.2.2',
+      version: 'V3.6.2.3',
       date: '2026-11-08',
       content: '重整作业调度与日志，完善启停和状态展示，统一图标、首页布局。',
       tag: '最新'

@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore server/Ape.Volo.Admin.slnx
+      - name: Build
+        run: dotnet build server/Ape.Volo.Admin.slnx --no-restore
+      - name: Test
+        run: dotnet test server/Ape.Volo.Admin.slnx --no-build
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Install dependencies
+        run: pnpm --dir web install --frozen-lockfile
+      - name: Type check
+        run: pnpm --dir web run type-check
+      - name: Lint
+        run: pnpm --dir web run lint
+      - name: Test
+        run: pnpm --dir web run test
+      - name: Build
+        run: pnpm --dir web run build
