@@ -12,7 +12,7 @@ public sealed record UpdateUserEmailDto
     /// </summary>
     [Display(Name = "用户密码")]
     [Required(ErrorMessage = "{0}不能为空。")]
-    [StringLength(684, MinimumLength = 684)]
+    [StringLength(128)]
     public string Password { get; init; } = string.Empty;
 
     /// <summary>

@@ -71,7 +71,7 @@ Ape-Volo-Admin 是面向管理后台与企业内部业务系统的开源项目�
 | ---------- | ----------------------------------------------------------- |
 | 后端框架   | .NET 10、ASP.NET Core、Autofac                              |
 | 数据与缓存 | SqlSugar、SQLite / MySQL / SQL Server / PostgreSQL、进程内缓存 / Redis   |
-| 认证与安全 | JWT、BCrypt、RSA、AspNetCoreRateLimit                       |
+| 认证与安全 | JWT、BCrypt、AspNetCoreRateLimit                           |
 | 日志与调度 | Serilog、Quartz.NET，可选 Elasticsearch 日志输出            |
 | 接口与工具 | Swashbuckle、Newtonsoft.Json、Mapster、ClosedXML、SkiaSharp |
 | 前端框架   | Vue 3.5、TypeScript 5.9、Vite 6                             |

@@ -41,7 +41,7 @@ description: 开发或修改 web/ 的 Vue 页面、表单、列表、状态、�
 - 列表查询传递 `AbortSignal`，新查询与组件卸载取消旧请求，保留代次检查防止旧响应覆盖；合法越界页最多补查一次。
 - 完整处理 Loading、Empty、Failure、Submitting、Disabled 与重复提交保护；HTTP 错误由 `httpFeedback.ts` 统一提示，局部自定义反馈时传 `errorFeedback: false`，避免双弹提示。
 - 会话改动须核对：401 刷新重放一次、同页合并刷新、跨标签 `navigator.locks` 协调；刷新超时 / 429 / 5xx 保留凭证，400 / 401 / 403 或无效响应清理会话并跳登录；其他标签页切换账号或退出时清理状态并重挂应用，同会话令牌轮换不重载；时间戳在认证适配层转为数字毫秒值。
-- 密码加密通过 `src/utils/rsaEncrypt.ts` 无缓存读取 `keys/password-public.pem`，加载失败立即终止。静态资源用 `getStaticBaseUrl()`，接口用 `getBaseUrl()`。
+- 静态资源用 `getStaticBaseUrl()`，接口用 `getBaseUrl()`。
 - 按钮权限使用 `v-has-perm`、`v-has-role`，与后端 `SystemPermissions` 和菜单权限标识一致。内嵌与外链仅接受完整 `http://` / `https://` 地址，iframe 保留沙箱、禁用同源权限且不发送 Referer；不直接渲染不可信 HTML。
 
 ## TypeScript / JavaScript 文档注释（强制）

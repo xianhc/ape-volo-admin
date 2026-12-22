@@ -30,7 +30,6 @@ public class AuthenticationService : IAuthenticationService
     private readonly IOptions<CaptchaOptions> _captchaOptions;
     private readonly IOptions<LoginFailedLimitOptions> _limitOptions;
     private readonly IOptions<SystemOptions> _systemOptions;
-    private readonly IPasswordDecryptor _passwordDecryptor;
     private readonly IIdGenerator _idGenerator;
 
     #endregion
@@ -50,12 +49,11 @@ public class AuthenticationService : IAuthenticationService
     /// <param name="captchaOptions">验证码配置</param>
     /// <param name="limitOptions">登录失败限制配置</param>
     /// <param name="systemOptions">系统配置</param>
-    /// <param name="passwordDecryptor">密码传输解密器</param>
     /// <param name="idGenerator">唯一 ID 生成器</param>
     public AuthenticationService(IUserLookupService users, IPermissionService permissions, IOnlineUserService onlineUsers,
         ITokenIssuer tokens, ICache cache, IClientEnvironment client, ICaptchaImageGenerator captchaImages,
         IOptions<CaptchaOptions> captchaOptions, IOptions<LoginFailedLimitOptions> limitOptions,
-        IOptions<SystemOptions> systemOptions, IPasswordDecryptor passwordDecryptor, IIdGenerator idGenerator)
+        IOptions<SystemOptions> systemOptions, IIdGenerator idGenerator)
     {
         _users = users;
         _permissions = permissions;
@@ -67,7 +65,6 @@ public class AuthenticationService : IAuthenticationService
         _captchaOptions = captchaOptions;
         _limitOptions = limitOptions;
         _systemOptions = systemOptions;
-        _passwordDecryptor = passwordDecryptor;
         _idGenerator = idGenerator;
     }
 
@@ -200,14 +197,7 @@ public class AuthenticationService : IAuthenticationService
             return LoginResult.Failure(LoginFailureMessage());
         }
 
-        // 密文由客户端提供；格式非法时与密码错误同等处理，不区分出「解密失败」这一分支
-        if (!_passwordDecryptor.TryDecrypt(authUser.Password, out var password))
-        {
-            await RecordLoginFailureAsync();
-            return LoginResult.Failure(LoginFailureMessage());
-        }
-
-        if (!BCryptHelper.Verify(password, userDto.Password))
+        if (!BCryptHelper.Verify(authUser.Password, userDto.Password))
         {
             await RecordLoginFailureAsync();
             return LoginResult.Failure(LoginFailureMessage());

@@ -18,7 +18,6 @@ global using Ape.Volo.Shared.Enums;
 // 对象映射器、缓存、当前用户由构造函数注入，各 Service 无需逐个 using
 global using Ape.Volo.Common.Global;
 global using Ape.Volo.Application.Contracts.Abstractions;
-global using Ape.Volo.Application.Contracts.Abstractions.Security;
 global using Ape.Volo.Core.Caches;
 global using Ape.Volo.Core.Extensions;
 // 配置项通过 IOptions<T> 注入

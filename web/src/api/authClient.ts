@@ -1,7 +1,6 @@
 import { createHttpClient } from '@/services/http/client'
 import { httpFeedback } from '@/services/http/httpFeedback'
 import setting from '@/setting'
-import { encrypt } from '@/utils/rsaEncrypt'
 import { getApeToken } from '@/services/session/tokenStorage'
 import { normalizeAuthContext, normalizeTokenResponse } from './auth.types'
 import type {
@@ -27,7 +26,7 @@ export async function login(
     AuthContextDto & { token: TokenResponse }
   >('/auth/login', {
     username,
-    password: await encrypt(password),
+    password,
     captcha,
     captchaId
   })

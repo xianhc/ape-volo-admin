@@ -53,8 +53,8 @@ builder.Configuration
     .AddCommandLine(args);
 JwtTokenValidation.ValidateOptions(builder.Configuration.GetSection("JwtAuth").Get<JwtAuthOptions>()
                                    ?? new JwtAuthOptions());
-// 启动时校验密码传输私钥与 JWT 配置；仓库内保留开发演示密钥。
-var passwordPrivateKeyPem = builder.Configuration.ValidateRequiredSecrets(builder.Environment.ContentRootPath);
+// 启动时校验必要密钥与 JWT 配置；仓库内保留开发演示密钥。
+builder.Configuration.ValidateRequiredSecrets();
 
 // 同一数据中心内 WorkerId 必须各不相同，所有 ID 调用共享单例生成器。
 builder.Services.AddSnowflakeIdService(builder.Configuration);
@@ -69,7 +69,7 @@ builder.Host
 // 配置服务
 // IHttpContextAccessor 由 AddHostServices 统一注册；IActionContextAccessor 在 ASP.NET Core 10 已过时且全项目无解析，不再注册
 builder.Services.AddMappingService();
-builder.Services.AddHostServices(passwordPrivateKeyPem);
+builder.Services.AddHostServices();
 builder.Services.AddInfrastructureServices();
 //builder.Services.AddAppConfigService(builder.Environment);
 builder.Services.AddOptionRegisterService(builder.Configuration);

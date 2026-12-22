@@ -28,7 +28,6 @@
 - Axios 基础地址为 `VITE_BASE_API`（默认 `/api`），模块接口只写相对路径（如 `/position/get-list`），不重复拼接 `/api`。响应数据位于 `response.data`。静态头像与上传文件使用 `getStaticBaseUrl()`，接口使用 `getBaseUrl()`。
 - 列表查询传递 `AbortSignal`，新查询与卸载取消旧请求，代次检查防止旧响应覆盖；合法越界页最多补查一次。
 - 写入请求使用 `*WriteRequest` 或显式组装字段，不提交审计字段、树节点或其他展示数据。长整型主键在前端保留为字符串（`EntityId`），删除接口提交 `{ ids }` 对象而非裸数组。
-- 密码操作通过 `src/utils/rsaEncrypt.ts` 每次无缓存读取 `keys/password-public.pem`，加载失败时终止操作。
 - HTTP 错误由 `httpFeedback.ts` 统一提示，局部处理时显式设 `errorFeedback: false`，避免重复提示。
 - 按钮权限使用 `v-has-perm`、`v-has-role`，与后端 `SystemPermissions` 和菜单权限标识保持一致；前端隐藏或禁用不能替代后端授权。
 - 内嵌与外链仅接受完整 `http://` 或 `https://` 地址；iframe 保留沙箱、禁用同源权限且不发送 Referer。

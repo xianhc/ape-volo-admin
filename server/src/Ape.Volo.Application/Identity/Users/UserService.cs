@@ -30,7 +30,6 @@ public class UserService : BaseService<User>, IUserService, IUserLookupService
     private readonly ICurrentUser _currentUser;
     private readonly ICache _cache;
     private readonly SystemOptions _systemOptions;
-    private readonly IPasswordDecryptor _passwordDecryptor;
     private readonly IPermissionCacheService _permissionCache;
     private readonly IUnitOfWork _unitOfWork;
     private readonly IApplicationAuthorizationService _authorization;
@@ -50,7 +49,6 @@ public class UserService : BaseService<User>, IUserService, IUserLookupService
     /// <param name="currentUser">当前请求用户</param>
     /// <param name="cache">缓存</param>
     /// <param name="systemOptions">系统配置</param>
-    /// <param name="passwordDecryptor">密码传输解密器</param>
     /// <param name="permissionCache">用户权限缓存入口</param>
     /// <param name="unitOfWork">提交后动作登记</param>
     /// <param name="authorization">角色分配授权</param>
@@ -58,7 +56,7 @@ public class UserService : BaseService<User>, IUserService, IUserLookupService
     public UserService(ISugarRepository<User> sugarRepository,
         IAuthSessionService sessions, IMapper mapper, IFileStorage fileStorage,
         ICurrentUser currentUser, ICache cache, IOptions<SystemOptions> systemOptions,
-        IPasswordDecryptor passwordDecryptor, IPermissionCacheService permissionCache, IUnitOfWork unitOfWork,
+        IPermissionCacheService permissionCache, IUnitOfWork unitOfWork,
         IApplicationAuthorizationService authorization, ISugarQueryProvider sugarQueries)
         : base(sugarRepository, mapper)
     {
@@ -67,7 +65,6 @@ public class UserService : BaseService<User>, IUserService, IUserLookupService
         _currentUser = currentUser;
         _cache = cache;
         _systemOptions = systemOptions.Value;
-        _passwordDecryptor = passwordDecryptor;
         _permissionCache = permissionCache;
         _unitOfWork = unitOfWork;
         _authorization = authorization;
@@ -305,13 +302,9 @@ public class UserService : BaseService<User>, IUserService, IUserLookupService
     [Authorize]
     public async Task<OperateResult> UpdatePasswordAsync(UpdateUserPassDto userPassDto, CancellationToken ct = default)
     {
-        // 密文由客户端提供，格式非法时按输入错误返回，不抛服务端异常
-        if (!_passwordDecryptor.TryDecrypt(userPassDto.OldPassword, out var oldPassword) ||
-            !_passwordDecryptor.TryDecrypt(userPassDto.NewPassword, out var newPassword) ||
-            !_passwordDecryptor.TryDecrypt(userPassDto.ConfirmPassword, out var confirmPassword))
-        {
-            return OperateResult.Error("密码格式错误");
-        }
+        var oldPassword = userPassDto.OldPassword;
+        var newPassword = userPassDto.NewPassword;
+        var confirmPassword = userPassDto.ConfirmPassword;
 
         if (oldPassword == newPassword)
             return OperateResult.Error("新密码不能与旧密码相同");
@@ -380,12 +373,7 @@ public class UserService : BaseService<User>, IUserService, IUserLookupService
             return NotFound();
         }
 
-        if (!_passwordDecryptor.TryDecrypt(updateUserEmailDto.Password, out var password))
-        {
-            return OperateResult.Error("密码格式错误");
-        }
-
-        if (!BCryptHelper.Verify(password, curUser.Password))
+        if (!BCryptHelper.Verify(updateUserEmailDto.Password, curUser.Password))
         {
             return OperateResult.Error("密码错误");
         }

@@ -39,7 +39,7 @@ export default [
     }
   },
   {
-    // TypeScript 自身已做未定义标识符检查，no-undef 会把类型位置（如 as RsaHashedKeyAlgorithm）误判为运行时引用。
+    // TypeScript 自身已做未定义标识符检查，no-undef 会把部分类型位置误判为运行时引用。
     name: 'app/typescript-no-undef',
     files: ['**/*.{ts,tsx}'],
     rules: {

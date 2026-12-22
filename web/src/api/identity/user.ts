@@ -1,6 +1,5 @@
 import type { EntityId } from '@/api/types/base'
 import request from '@/utils/request'
-import { encrypt, loadPasswordPublicKey } from '@/utils/rsaEncrypt'
 import type { AxiosResponse } from 'axios'
 import type { OperationResult, RequestOptions } from '@/api/types/base'
 import { normalizeUser, toUserQuery } from './userAdapter'
@@ -145,22 +144,15 @@ export function editUserCenter(
 
 /**
  * 修改用户密码
- * @param {PasswordParams} user - 密码信息
- * @returns {Promise<AxiosResponse<OperationResult>>} 返回修改结果的Promise对象
+ * @param user 密码信息
  */
-export async function editUserPass(
+export function editUserPass(
   user: PasswordParams
 ): Promise<AxiosResponse<OperationResult>> {
-  const publicKey = await loadPasswordPublicKey()
-  const [oldPassword, newPassword, confirmPassword] = await Promise.all([
-    encrypt(user.oldPass, publicKey),
-    encrypt(user.newPass, publicKey),
-    encrypt(user.confirmPass, publicKey)
-  ])
   const data = {
-    oldPassword,
-    newPassword,
-    confirmPassword
+    oldPassword: user.oldPass,
+    newPassword: user.newPass,
+    confirmPassword: user.confirmPass
   }
   return request({
     url: '/user/update-password',
@@ -186,14 +178,13 @@ export function editPreferencesConfig(
 
 /**
  * 修改用户邮箱
- * @param {EmailParams} form - 邮箱信息
- * @returns {Promise<AxiosResponse<OperationResult>>} 返回修改结果的Promise对象
+ * @param form 邮箱信息
  */
-export async function editUserEmail(
+export function editUserEmail(
   form: EmailParams
 ): Promise<AxiosResponse<OperationResult>> {
   const data = {
-    password: await encrypt(form.pass),
+    password: form.pass,
     email: form.email,
     code: form.code
   }

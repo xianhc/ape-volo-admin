@@ -16,11 +16,11 @@ public class LoginAuthUser
     public string UserName { get; set; } = string.Empty;
 
     /// <summary>
-    /// 密码（4096 位 RSA-OAEP-SHA256 密文的标准 Base64 串，固定 684 字符）
+    /// 用户密码
     /// </summary>
     [Display(Name = "用户密码")]
     [Required(ErrorMessage = "{0}不能为空。")]
-    [StringLength(684, MinimumLength = 684)]
+    [StringLength(128)]
     public string Password { get; set; } = string.Empty;
 
     /// <summary>
