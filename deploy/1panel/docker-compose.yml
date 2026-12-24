@@ -1,0 +1,87 @@
+name: ape-volo-admin
+
+# 基础版生产 / 演示单机编排（配合 1Panel OpenResty 统一终止 HTTPS）
+# 1. 复制同目录 .env.example 为 .env 并填入真实密钥与数据库连接（chmod 600 .env）
+# 2. 启动或更新全部服务：
+#    docker compose up -d --build
+#    （使用镜像仓库交付时设置 APE_*_IMAGE 后执行 docker compose pull && docker compose up -d）
+
+services:
+  ape-volo-api:
+    image: ${APE_API_IMAGE:-ape-volo-admin-api:latest}
+    build:
+      context: ../..
+      dockerfile: server/Dockerfile
+      target: api
+    container_name: ape-volo-admin-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APE_API_PORT:-9002}:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${APE_ENVIRONMENT:-Production}
+      DOTNET_ENVIRONMENT: ${APE_ENVIRONMENT:-Production}
+      TZ: Asia/Shanghai
+      DemoMode__Enabled: ${APE_DEMO_MODE:-false}
+      DemoMode__BlockDownloads: ${APE_DEMO_BLOCK_DOWNLOADS:-true}
+      System__IsInitDb: ${APE_IS_INIT_DB:-true}
+      System__HmacSecret: ${APE_HMAC_SECRET:?请配置 System__HmacSecret（至少 16 位）}
+      System__MainDatabase: ${APE_MAIN_DATABASE:-Ape.Volo.Admin.Sqlite}
+      System__UseRedisCache: ${APE_USE_REDIS_CACHE:-true}
+      JwtAuth__Audience: ${APE_JWT_AUDIENCE:-https://demo.apevolo.com}
+      JwtAuth__Issuer: ${APE_JWT_ISSUER:-https://demo.apevolo.com}
+      JwtAuth__SecurityKey: ${APE_JWT_SECURITY_KEY:?请配置 JwtAuth__SecurityKey（至少 32 位）}
+      Redis__Host: ${APE_REDIS_HOST:-1panel-redis}
+      Redis__Port: ${APE_REDIS_PORT:-6379}
+      Redis__Password: ${APE_REDIS_PASSWORD:-}
+      Redis__Index: ${APE_REDIS_INDEX:-0}
+      Cors__EnableAll: "false"
+      Cors__Policy__0__Name: DemoSite
+      Cors__Policy__0__Domain: ${APE_SITE_ORIGIN:-https://demo.apevolo.com}
+      Swagger__Enabled: ${APE_SWAGGER_ENABLED:-true}
+    volumes:
+      - ape_base_data:/app/data
+      - ape_base_logs:/app/logs
+      - ape_base_uploads:/app/wwwroot/uploads
+      # 若需通过独立配置文件覆盖 MySQL/PostgreSQL/SqlServer 多库配置，可取消下行注释并挂载只读配置
+      # - ./appsettings.Production.json:/app/appsettings.Production.json:ro
+    networks:
+      - ape-base-net
+      # 若数据库或 Redis 由 1Panel 容器网络提供，取消下一行及底部 external 网络注释
+      # - 1panel-network
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  ape-volo-web:
+    image: ${APE_WEB_IMAGE:-ape-volo-admin-web:latest}
+    build:
+      context: ../..
+      dockerfile: web/Dockerfile
+      target: web
+    container_name: ape-volo-admin-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APE_WEB_PORT:-9001}:8080"
+    depends_on:
+      ape-volo-api:
+        condition: service_healthy
+    networks:
+      - ape-base-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  ape_base_data:
+  ape_base_logs:
+  ape_base_uploads:
+
+networks:
+  ape-base-net:
+    driver: bridge
+  # 1panel-network:
+  #   external: true

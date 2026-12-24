@@ -1,4 +1,5 @@
 using Ape.Volo.Application.Contracts.Identity.Menus.Models;
+using Ape.Volo.Shared.Attributes;
 using Ape.Volo.Shared.Model;
 
 namespace Ape.Volo.Application.Contracts.Identity.Menus;
@@ -66,6 +67,7 @@ public interface IMenuService : IApplicationService
     /// </summary>
     /// <param name="ct">取消令牌</param>
     /// <returns>菜单树</returns>
+    [AllowInDemoMode]
     Task<List<MenuTreeVo>> BuildTreeAsync(CancellationToken ct = default);
 
     #endregion

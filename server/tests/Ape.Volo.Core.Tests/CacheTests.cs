@@ -55,7 +55,7 @@ public class CacheTests
         var results = await Task.WhenAll(
             fixture.Cache.CompareExchangeAsync(key, initial, "next-a", TimeSpan.FromMinutes(1)),
             fixture.Cache.CompareExchangeAsync(key, initial, "next-b", TimeSpan.FromMinutes(1)));
-        Assert.Single(results.Where(success => success));
+        Assert.Single(results, success => success);
         Assert.False(await fixture.Cache.CompareExchangeAsync(key, initial, null, TimeSpan.Zero));
         var current = await fixture.Cache.GetAsync<string>(key);
         Assert.True(await fixture.Cache.CompareExchangeAsync(key, current, null, TimeSpan.Zero));

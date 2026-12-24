@@ -4,11 +4,11 @@
 
 <h1 align="center">Ape-Volo-Admin</h1>
 
-<p align="center">基于 .NET 10、Vue 3 与 TypeScript 的前后端分离后台管理系统</p>
+<p align="center">基于 .NET 11、Vue 3 与 TypeScript 的前后端分离后台管理系统</p>
 <p align="center">集成认证授权、组织管理与常用业务模块，为中后台业务开发提供基础。</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square" alt=".NET 10" />
+  <img src="https://img.shields.io/badge/.NET-11-512BD4?style=flat-square" alt=".NET 11" />
   <img src="https://img.shields.io/badge/Vue-3.5-42b883?style=flat-square" alt="Vue 3.5" />
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square" alt="TypeScript 5.9" />
   <img src="https://img.shields.io/badge/Element_Plus-2-409EFF?style=flat-square" alt="Element Plus 2" />
@@ -41,7 +41,7 @@ Ape-Volo-Admin 是面向管理后台与企业内部业务系统的开源项目�
 
 项目内置用户、角色、菜单、部门和岗位管理，集成认证授权、数据权限、文件管理、任务调度、邮件与日志等常用能力。开发者可以复用已有业务模块及 CRUD、表格、表单组件，把精力集中在业务功能开发上。
 
-**本仓库为主仓库**，包含 .NET 10 后端与 TypeScript 前端；Go、Java 后端及 JavaScript 前端的独立仓库见[项目系列](#项目系列)。
+**本仓库为主仓库**，包含 .NET 11 后端与 TypeScript 前端；Go、Java 后端及 JavaScript 前端的独立仓库见[项目系列](#项目系列)。
 
 ### 项目特点
 
@@ -69,7 +69,7 @@ Ape-Volo-Admin 是面向管理后台与企业内部业务系统的开源项目�
 
 | 层次       | 主要技术                                                    |
 | ---------- | ----------------------------------------------------------- |
-| 后端框架   | .NET 10、ASP.NET Core、Autofac                              |
+| 后端框架   | .NET 11、ASP.NET Core、Autofac                              |
 | 数据与缓存 | SqlSugar、SQLite / MySQL / SQL Server / PostgreSQL、进程内缓存 / Redis   |
 | 认证与安全 | JWT、BCrypt、AspNetCoreRateLimit                           |
 | 日志与调度 | Serilog、Quartz.NET，可选 Elasticsearch 日志输出            |
@@ -87,7 +87,7 @@ Ape-Volo-Admin 是面向管理后台与企业内部业务系统的开源项目�
 
 | 工具     | 项目要求                     |
 | -------- | ---------------------------- |
-| .NET SDK | 10，后端目标框架为 `net10.0` |
+| .NET SDK | 11，后端目标框架为 `net11.0` |
 | Node.js  | `^24.0.0` 或 `^26.0.0`       |
 | pnpm     | 12，项目指定 `12.15.0`       |
 
@@ -192,7 +192,7 @@ ape-volo-admin/
 
 | 项目 | 定位 | 核心技术 |
 | --- | --- | --- |
-| **[ape-volo-admin](https://github.com/xianhc/ape-volo-admin)** | **主仓库 · 完整前后端** | .NET 10 + SqlSugar / Vue 3 + TypeScript + Element Plus |
+| **[ape-volo-admin](https://github.com/xianhc/ape-volo-admin)** | **主仓库 · 完整前后端** | .NET 11 + SqlSugar / Vue 3 + TypeScript + Element Plus |
 | [ape-volo-admin-go](https://github.com/xianhc/ape-volo-admin-go) | Go 后端 | Go + Gin + GORM |
 | [ape-volo-admin-java](https://github.com/xianhc/ape-volo-admin-java) | Java 后端 | Java 25 + Spring Boot 4 + MyBatis-Plus |
 | [ape-volo-web-js](https://github.com/xianhc/ape-volo-web-js) | JavaScript 前端 | Vue 3 + JavaScript + Vite + Element Plus |

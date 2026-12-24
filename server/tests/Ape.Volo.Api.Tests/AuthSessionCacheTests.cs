@@ -35,7 +35,7 @@ public class AuthSessionCacheTests
         var rotated = await Task.WhenAll(
             service.RotateAsync(session.Id, "old", "next-a", "access-a"),
             service.RotateAsync(session.Id, "old", "next-b", "access-b"));
-        Assert.Single(rotated.Where(success => success));
+        Assert.Single(rotated, success => success);
         await service.RevokeAsync(session.Id);
         Assert.Null(await service.GetActiveAsync(session.Id));
         Assert.False(await service.RotateAsync(session.Id, "next-a", "again", "access-again"));

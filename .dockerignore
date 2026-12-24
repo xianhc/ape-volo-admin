@@ -1,0 +1,37 @@
+# 版本控制与 IDE 元数据
+.git
+.github
+.gitignore
+.vs
+.vscode
+.idea
+*.user
+*.suo
+*.log
+
+# 文档与计划记录
+docs/
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md
+
+# 后端构建产物与本地运行数据
+**/bin/
+**/obj/
+server/src/Ape.Volo.Api/.secrets/
+server/src/Ape.Volo.Api/data/
+server/src/Ape.Volo.Api/logs/
+server/src/Ape.Volo.Api/wwwroot/uploads/
+**/appsettings.Development.json
+**/appsettings.*.local.json
+
+# 前端依赖与产物
+**/node_modules/
+**/dist/
+**/.vite/
+**/coverage/
+**/.env
+**/.env.local
+**/.env.*.local
+deploy/1panel/.env

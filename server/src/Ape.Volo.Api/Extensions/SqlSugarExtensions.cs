@@ -79,6 +79,7 @@ public static class SqlSugarExtensions
         var idGenerator = provider.GetRequiredService<IIdGenerator>();
         var serilogOptions = provider.GetRequiredService<IOptions<SerilogOptions>>().Value;
         var middlewareOptions = provider.GetRequiredService<IOptions<MiddlewareOptions>>().Value;
+        var isDevelopment = provider.GetRequiredService<IHostEnvironment>().IsDevelopment();
         // 业务库来自 DataConnection.ConnectionItem，日志库来自独立的 LogDataConnection 节点
         var allConnectionConfig = allConnectionItem
             .OrderByDescending(connectionItem => connectionItem.ConnId == systemOptions.MainDataBase)
@@ -124,7 +125,7 @@ public static class SqlSugarExtensions
                     sugarScopeProvider.Aop.OnLogExecuted = (sql, pars) => OnLogExecuted(sugarScopeProvider.Ado,
                         sugarScopeProvider,
                         Enum.GetName(typeof(SugarActionType), sugarScopeProvider.SugarActionType)!, sql, pars,
-                        config.ConfigId.ToString()!, serilogOptions, systemOptions, middlewareOptions,
+                        config.ConfigId.ToString()!, serilogOptions, isDevelopment, middlewareOptions,
                         contextAccessor.HttpContext?.RequestServices.GetRequiredService<ICurrentUser>());
 
                     #endregion
@@ -268,11 +269,11 @@ public static class SqlSugarExtensions
     /// <param name="pars"></param>
     /// <param name="configId"></param>
     /// <param name="serilogOptions">日志配置</param>
-    /// <param name="systemOptions">系统配置</param>
+    /// <param name="isDevelopment">是否为开发环境</param>
     /// <param name="middlewareOptions">中间件配置</param>
     /// <param name="currentUser">执行时的请求用户</param>
     private static void OnLogExecuted(IAdo ado, ISqlSugarClient sqlSugar, string operate, string sql,
-        SugarParameter[] pars, string configId, SerilogOptions serilogOptions, SystemOptions systemOptions,
+        SugarParameter[] pars, string configId, SerilogOptions serilogOptions, bool isDevelopment,
         MiddlewareOptions middlewareOptions, ICurrentUser? currentUser)
     {
         try
@@ -287,7 +288,7 @@ public static class SqlSugarExtensions
                 : sql;
             var sqlMsg =
                 $"执行DB--> 操作用户:[{currentUser?.Account ?? string.Empty}] 操作类型:[{operate}] 数据库ID:[{configId}] {loggedSql} [参数数量]:{pars.Length} [耗时]:{ado.SqlExecutionTime.TotalMilliseconds:0.##}ms";
-            if (systemOptions.RunMode == RunMode.Dev && middlewareOptions.MiniProfiler)
+            if (isDevelopment && middlewareOptions.MiniProfiler)
             {
                 MiniProfiler.Current.CustomTiming("SQL", sqlMsg + "\r\n");
             }

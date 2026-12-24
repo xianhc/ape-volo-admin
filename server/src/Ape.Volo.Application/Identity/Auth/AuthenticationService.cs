@@ -1,11 +1,11 @@
 using Ape.Volo.Application.Contracts.Identity.Users.Models;
-using Ape.Volo.Common.Enums;
 using Ape.Volo.Common.Extensions;
 using Ape.Volo.Common.Helper;
 using Ape.Volo.Application.Contracts.Abstractions;
 using Ape.Volo.Core.ConfigOptions;
 using Ape.Volo.Core.Utils;
 using Ape.Volo.Shared.Exceptions;
+using Microsoft.Extensions.Hosting;
 
 namespace Ape.Volo.Application.Identity.Auth;
 
@@ -29,7 +29,7 @@ public class AuthenticationService : IAuthenticationService
     private readonly ICaptchaImageGenerator _captchaImages;
     private readonly IOptions<CaptchaOptions> _captchaOptions;
     private readonly IOptions<LoginFailedLimitOptions> _limitOptions;
-    private readonly IOptions<SystemOptions> _systemOptions;
+    private readonly IHostEnvironment _hostEnvironment;
     private readonly IIdGenerator _idGenerator;
 
     #endregion
@@ -48,12 +48,12 @@ public class AuthenticationService : IAuthenticationService
     /// <param name="captchaImages">验证码图片生成</param>
     /// <param name="captchaOptions">验证码配置</param>
     /// <param name="limitOptions">登录失败限制配置</param>
-    /// <param name="systemOptions">系统配置</param>
+    /// <param name="hostEnvironment">当前宿主运行环境</param>
     /// <param name="idGenerator">唯一 ID 生成器</param>
     public AuthenticationService(IUserLookupService users, IPermissionService permissions, IOnlineUserService onlineUsers,
         ITokenIssuer tokens, ICache cache, IClientEnvironment client, ICaptchaImageGenerator captchaImages,
         IOptions<CaptchaOptions> captchaOptions, IOptions<LoginFailedLimitOptions> limitOptions,
-        IOptions<SystemOptions> systemOptions, IIdGenerator idGenerator)
+        IHostEnvironment hostEnvironment, IIdGenerator idGenerator)
     {
         _users = users;
         _permissions = permissions;
@@ -64,7 +64,7 @@ public class AuthenticationService : IAuthenticationService
         _captchaImages = captchaImages;
         _captchaOptions = captchaOptions;
         _limitOptions = limitOptions;
-        _systemOptions = systemOptions;
+        _hostEnvironment = hostEnvironment;
         _idGenerator = idGenerator;
     }
 
@@ -180,7 +180,7 @@ public class AuthenticationService : IAuthenticationService
             showCaptcha = failedThreshold > captchaOptions.FailureThreshold;
         }
 
-        if (_systemOptions.Value.RunMode != RunMode.Dev && showCaptcha)
+        if (!_hostEnvironment.IsDevelopment() && showCaptcha)
         {
             var captchaFailure = await ValidateCaptchaAsync(authUser, captchaOptions, thresholdCacheKey,
                 failedThreshold, ct);

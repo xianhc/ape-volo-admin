@@ -1,5 +1,4 @@
 ﻿using Ape.Volo.Common.Attributes;
-using Ape.Volo.Common.Enums;
 
 namespace Ape.Volo.Core.ConfigOptions;
 
@@ -9,8 +8,6 @@ namespace Ape.Volo.Core.ConfigOptions;
 [OptionsSettings]
 public class SystemOptions
 {
-    public RunMode RunMode { get; set; }
-
     /// <summary>
     /// 是否初始化数据库
     /// </summary>

@@ -5,7 +5,7 @@ description: 实现或修改 server/ 业务服务、契约与 DTO、授权与数
 
 # ape-volo-admin 后端开发
 
-从 `server/` 定位。以 `Ape.Volo.Admin.slnx`、`Directory.Build.props` 和 `Directory.Packages.props` 核对目标框架（`net10.0`、`Nullable=enable`）、依赖版本与项目关系。
+从 `server/` 定位。以 `Ape.Volo.Admin.slnx`、`Directory.Build.props` 和 `Directory.Packages.props` 核对目标框架（`net11.0`、`Nullable=enable`）、依赖版本与项目关系。
 
 - 涉及路由、参数、响应、字段精度或权限码变更时，同时读取 `fullstack-contracts`。
 - 新增或修改业务模块可参照 `Organization/Positions/`（`Position` → `IPositionService` → `PositionService` → `PositionsMapping`）。

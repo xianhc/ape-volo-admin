@@ -23,13 +23,15 @@ public static class AppConfigExtensions
         #region 基础配置信息
 
         var systemOptions = app.Services.GetRequiredService<IOptions<SystemOptions>>().Value;
+        var demoModeOptions = app.Services.GetRequiredService<IOptions<DemoModeOptions>>().Value;
         var logOptions = app.Services.GetRequiredService<IOptions<LogDataConnectionOptions>>().Value;
         var baseDict = new Dictionary<string, string>
         {
             {
                 "配置文件", app.Environment.IsDevelopment() ? "appsettings.Development.json" : "appsettings.json"
             },
-            { "运行模式", systemOptions.RunMode.ToString() },
+            { "运行环境", app.Environment.EnvironmentName },
+            { "演示只读保护", demoModeOptions.Enabled.ToString() },
             { "初始化数据库", systemOptions.IsInitDb.ToString() },
             { "文件上传限制(M)", systemOptions.FileLimitSize.ToString() },
             { "主库ID", systemOptions.MainDataBase },

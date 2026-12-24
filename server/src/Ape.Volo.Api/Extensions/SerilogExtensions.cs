@@ -61,7 +61,7 @@ public static class SerilogExtensions
                 logger.WriteToFile(context.HostingEnvironment.ContentRootPath);
             }
 
-            if (services.GetRequiredService<IOptions<SystemOptions>>().Value.RunMode == RunMode.Dev && serilogOptions.ToConsole)
+            if (context.HostingEnvironment.IsDevelopment() && serilogOptions.ToConsole)
             {
                 //输出到控制台
                 logger.WriteToConsole(serilogOptions.Prefix);

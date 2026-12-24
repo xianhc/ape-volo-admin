@@ -3,6 +3,7 @@ using Ape.Volo.Api.Controllers.Base;
 using Ape.Volo.Application.Contracts.Identity.Users.Models;
 using Ape.Volo.Common.Attributes;
 using Ape.Volo.Common.Extensions;
+using Ape.Volo.Shared.Attributes;
 using Ape.Volo.Shared.Model;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -72,6 +73,7 @@ public class AuthorizationController : BaseApiController
     [Route("login")]
     [Description("用户登录")]
     [AllowAnonymous]
+    [AllowInDemoMode]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(LoginResultVo))]
     public async Task<ActionResult> Login([FromBody] LoginAuthUser authUser, CancellationToken ct)
     {
@@ -109,6 +111,7 @@ public class AuthorizationController : BaseApiController
     [Route("refresh-token")]
     [Description("刷新Token")]
     [AllowAnonymous]
+    [AllowInDemoMode]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(TokenVo))]
     public async Task<ActionResult> RefreshToken([FromBody] RefreshToken refreshToken, CancellationToken ct)
     {
@@ -183,6 +186,7 @@ public class AuthorizationController : BaseApiController
     [Route("logout")]
     [Description("用户登出")]
     [AllowAnonymous]
+    [AllowInDemoMode]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResultVm))]
     public async Task<ActionResult> Logout(
         [FromBody(EmptyBodyBehavior = Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow)]

@@ -8,7 +8,7 @@
 
 | 目录                           | 说明                                                   |
 | ------------------------------ | ------------------------------------------------------ |
-| `server/`                     | .NET 10、ASP.NET Core、Autofac、SqlSugar、DynamicApi 后端 |
+| `server/`                     | .NET 11、ASP.NET Core、Autofac、SqlSugar、DynamicApi 后端 |
 | `web/`                    | Vue 3.5、TypeScript 5.9、Vite 6、Element Plus、Pinia 前端 |
 | `docs/superpowers/specs/`      | 设计与技术规格（按需创建）                             |
 | `docs/superpowers/plans/`      | 实施计划（按需创建）                                   |

@@ -87,9 +87,16 @@ builder.Services.AddQuartzNetJobService();
 builder.Services.AddAuthorizationService();
 builder.Services.AddBrowserDetection();
 builder.Services.AddIpStrategyRateLimitService(builder.Configuration);
+var demoModeOptions = builder.Configuration.GetSection("DemoMode").Get<DemoModeOptions>()
+                      ?? new DemoModeOptions();
 var mvcBuilder = builder.Services.AddControllers(options =>
     {
         ValidationMetadataProvider.Configure(options);
+        if (demoModeOptions.Enabled)
+        {
+            // 演示模式只读保护过滤器
+            options.Filters.Add<DemoFilter>();
+        }
         // 授权过滤器
         options.Filters.Add<ServiceAuthorizationExceptionFilter>();
         // 异常过滤器

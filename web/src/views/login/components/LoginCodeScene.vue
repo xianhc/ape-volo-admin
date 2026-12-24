@@ -32,7 +32,7 @@ withDefaults(defineProps<CodeSceneProps>(), {
           <div class="code-line"><span class="line-number">6</span><span class="source syntax-punctuation">});</span></div>
           <div class="code-line"><span class="line-number">7</span><span class="source">app.<span class="syntax-method">Run</span>();<span class="editor-caret"></span></span></div>
         </div>
-        <div class="window-status"><span class="status-indicator"></span><span>Ready to build</span><span class="file-encoding">.NET 10 / Vue 3</span></div>
+        <div class="window-status"><span class="status-indicator"></span><span>Ready to build</span><span class="file-encoding">.NET 11 / Vue 3</span></div>
       </div>
     </div>
   </figure>

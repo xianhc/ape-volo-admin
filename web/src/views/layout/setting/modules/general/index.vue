@@ -65,7 +65,7 @@
           <strong>{{ setting.appName }}</strong>
           <p>
             {{
-              '基于 .NET 10 与 Vue 3 的企业后台管理解决方案，适用于权限控制、系统管理与通用业务中台场景。'
+              '基于 .NET 11 与 Vue 3 的企业后台管理解决方案，适用于权限控制、系统管理与通用业务中台场景。'
             }}
           </p>
           <div class="project-links">

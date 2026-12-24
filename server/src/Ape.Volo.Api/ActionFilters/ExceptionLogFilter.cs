@@ -78,7 +78,9 @@ public class ExceptionLogFilter : IAsyncExceptionFilter
         //  var ex = (ApevovoException)context.Exception;
         // statusCode = ex.StatusCode;
         // }
-        if (exceptionType == typeof(BadRequestException)) //错误请求 无法处理
+        var isDemoRequest = exceptionType == typeof(DemoRequestException);
+        var isClientBadRequest = exceptionType == typeof(BadRequestException) || isDemoRequest;
+        if (isClientBadRequest) //错误请求或演示模式拦截
         {
             statusCode = StatusCodes.Status400BadRequest;
         }
@@ -99,6 +101,11 @@ public class ExceptionLogFilter : IAsyncExceptionFilter
             ContentType = "application/json; charset=utf-8",
             StatusCode = statusCode
         };
+        if (isDemoRequest)
+        {
+            context.ExceptionHandled = true;
+            return;
+        }
         try
         {
             if (_middlewareOptions.MiniProfiler)
@@ -119,8 +126,7 @@ public class ExceptionLogFilter : IAsyncExceptionFilter
                 SettingNames.ExceptionLogSaveToDatabase, context.HttpContext.RequestAborted);
             // 400 是预期内的输入/业务错误，只留文件日志，不写异常日志表——
             // 否则任何客户端都能用非法参数把 sys_exception_log 灌满
-            if (saveDb && exceptionType != typeof(DemoRequestException) &&
-                exceptionType != typeof(BadRequestException))
+            if (saveDb && exceptionType != typeof(BadRequestException))
             {
                 //记录日志到数据库
                 var log = CreateLog(context, arguments);
